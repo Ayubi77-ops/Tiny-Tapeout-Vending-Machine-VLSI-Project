@@ -1,8 +1,25 @@
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-# Tiny Tapeout Verilog Project Template
+# Tiny Tapeout Vending Machine
+
+Vending machine Verilog untuk Tiny Tapeout, diporting dari prototipe
+FPGA Terasic DE2-115 (Cyclone IV).
 
 - [Read the documentation for project](docs/info.md)
+- [Catatan penyesuaian FPGA ke ASIC (Bahasa Indonesia)](docs/FPGA_ASIC_NOTES.md)
+
+## Cara kerja singkat
+
+Masukkan koin 5k atau 10k, pilih minuman, tekan beli. Harga 10k untuk
+pilihan `00`/`01` dan 15k untuk pilihan `10`/`11`. Saldo maksimal 20k.
+Kalau saldo cukup, minuman keluar dan kembalian dihitung. Kalau saldo
+kurang, muncul error dan saldo tidak hilang.
+
+Pin lengkap ada di [info.yaml](info.yaml) dan [docs/info.md](docs/info.md):
+`ui_in[0]` koin 5k, `ui_in[1]` koin 10k, `ui_in[2]` beli,
+`ui_in[4:3]` pilih minuman, `uo_out[3:0]` minuman keluar,
+`uo_out[4]` error, `uo_out[5]` saldo maks, `uo_out[7:6]` kembalian,
+`uio_out[4:0]` saldo biner.
 
 ## What is Tiny Tapeout?
 
@@ -38,5 +55,5 @@ The GitHub action will automatically build the ASIC files using [LibreLane](http
 - Share your project on your social network of choice:
   - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
   - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
+  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/hashtag/tinytapeout)
   - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
